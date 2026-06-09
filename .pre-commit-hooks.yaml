@@ -4,3 +4,9 @@
   language: docker
   entry: pwsh_checker.ps1
   files: '.+\.ps1$'
+- id: check-powershell-scripts-system
+  name: Check PowerShell Scripts
+  description: This hook uses PSAnalyzer and checks PowerShell scripts files without Docker
+  language: system
+  entry: pwsh pwsh_checker.ps1
+  files: '.+\.ps1$'

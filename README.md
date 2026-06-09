@@ -18,15 +18,29 @@ It is based on [PSScriptAnalyzer](https://github.com/PowerShell/PSScriptAnalyzer
 ---
 
 ## Usage
+### Docker hook
 1. First of all, Docker needs to be installed on the machine ([Docker](https://www.docker.com/#build)).
 2. Then add this hook into `.pre-commit-config.yaml` in your project.
 ```
   - repo: https://github.com/espressif/esp-pwsh-check
-    rev: v1.0.0
+    rev: v1.1.0
     hooks:
     -   id: check-powershell-scripts
 ```
 3. After this pre-commit should run this hook on all modified `.ps1` scripts.
+
+### System hook
+Use this hook for CI environments where Docker-in-Docker is hard to set up or not available. The CI image or runner
+must have PowerShell available on the host.
+
+1. First of all, PowerShell needs to be installed on the machine ([PowerShell](https://github.com/PowerShell/PowerShell)).
+2. Then add this hook into `.pre-commit-config.yaml` in your project.
+```
+  - repo: https://github.com/espressif/esp-pwsh-check
+    rev: v1.1.0
+    hooks:
+    -   id: check-powershell-scripts-system
+```
 
 ---
 
